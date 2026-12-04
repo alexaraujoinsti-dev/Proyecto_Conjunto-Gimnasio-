@@ -17,13 +17,13 @@ import jakarta.persistence.Table;
 public class Acceso {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(name = "fecha_entrada", nullable = false)
-    private LocalDateTime entrada;
+    private String entrada;
 
     @Column(name = "fecha_salida")
-    private LocalDateTime salida;
+    private String salida;
     
     @ManyToOne
     @JoinColumn(name = "socio_id", nullable = false)
@@ -40,19 +40,19 @@ public class Acceso {
         this.id = id;
     }
 
-    public LocalDateTime getEntrada() {
+    public String getEntrada() {
         return entrada;
     }
 
-    public void setEntrada(LocalDateTime entrada) {
+    public void setEntrada(String entrada) {
         this.entrada = entrada;
     }
 
-    public LocalDateTime getSalida() {
+    public String getSalida() {
         return salida;
     }
 
-    public void setSalida(LocalDateTime salida) {
+    public void setSalida(String salida) {
         this.salida = salida;
     }
 

@@ -21,9 +21,9 @@ public class Suscripcion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(name = "fecha_inicio")
-    private LocalDate fechaInicio;
+    private String fechaInicio;
     @Column(name = "fecha_fin", nullable = true)
-    private LocalDate fechaFin;
+    private String fechaFin;
     private BigDecimal precioAplicado;
     @ManyToOne
     @JoinColumn(name = "socio_id", nullable = false)
@@ -41,19 +41,19 @@ public class Suscripcion {
         this.id = id;
     }
 
-    public LocalDate getFechaInicio() {
+    public String getFechaInicio() {
         return fechaInicio;
     }
 
-    public void setFechaInicio(LocalDate fechaInicio) {
+    public void setFechaInicio(String fechaInicio) {
         this.fechaInicio = fechaInicio;
     }
 
-    public LocalDate getFechaFin() {
+    public String getFechaFin() {
         return fechaFin;
     }
 
-    public void setFechaFin(LocalDate fechaFin) {
+    public void setFechaFin(String fechaFin) {
         this.fechaFin = fechaFin;
     }
 

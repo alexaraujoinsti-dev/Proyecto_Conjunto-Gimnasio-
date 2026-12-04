@@ -23,7 +23,7 @@ public class Sesion {
 
 
     @Column (name = "fecha_hora", nullable = false)
-    private LocalDateTime fechaHora;
+    private String fechaHora;
 
 
     @Column (name = "plazas_maximas", nullable = false)
@@ -37,7 +37,9 @@ public class Sesion {
     @Column (nullable = false)
     private boolean cancelada;
 
-
+    // IA
+    // Esta anotacion sirve para que 2 socios no puedan acceder a una sesion al mismo tiempo (Como el synchronized de hilos) 
+    // para que 2 accesos simultaneos no cuent como 1 solo
     @Version
     private long version;
 
@@ -64,10 +66,10 @@ public class Sesion {
     public void setId(long id) {
         this.id = id;
     }
-    public LocalDateTime getFechaHora() {
+    public String getFechaHora() {
         return fechaHora;
     }
-    public void setFechaHora(LocalDateTime fechaHora) {
+    public void setFechaHora(String fechaHora) {
         this.fechaHora = fechaHora;
     }
     public Integer getPlazasMaximas() {

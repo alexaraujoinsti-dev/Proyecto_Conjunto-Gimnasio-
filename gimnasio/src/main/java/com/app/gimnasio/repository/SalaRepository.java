@@ -1,3 +1,6 @@
+
+
+
 package com.app.gimnasio.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;

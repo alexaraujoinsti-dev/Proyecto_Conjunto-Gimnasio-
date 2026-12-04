@@ -17,7 +17,7 @@ import jakarta.persistence.Table;
 public class Socio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
     @Column(name = "dni", length = 9, unique = true)
     private String dni;
 
@@ -31,10 +31,11 @@ public class Socio {
     private String email;
 
     @Column(name = "fecha_nacimiento", nullable = false)
-    private LocalDate fechaNacimiento;
+    private String fechaNacimiento;
 
     @Column(name = "fecha_alta", nullable = false)
-    private LocalDate fechaAlta;
+    private String fechaAlta;
+    
     @OneToMany (mappedBy = "socio")
     @OrderBy("fecha_inicio DESC")
     private List<Suscripcion> suscripciones;
@@ -84,20 +85,40 @@ public class Socio {
         this.email = email;
     }
 
-    public LocalDate getFechaNacimiento() {
+    public String getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+    public void setFechaNacimiento(String fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    public LocalDate getFechaAlta() {
+    public Socio() {
+    }
+
+    public Socio(Long id, String dni, String nombre, String apellidos, String email, String fechaNacimiento,
+            String fechaAlta) {
+        this.id = id;
+        this.dni = dni;
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.email = email;
+        this.fechaNacimiento = fechaNacimiento;
+        this.fechaAlta = fechaAlta;
+    }
+
+    public String getFechaAlta() {
         return fechaAlta;
     }
 
-    public void setFechaAlta(LocalDate fechaAlta) {
+    public void setFechaAlta(String fechaAlta) {
         this.fechaAlta = fechaAlta;
+    }
+
+    @Override
+    public String toString() {
+        return "Socio [id=" + id + ", dni=" + dni + ", nombre=" + nombre + ", apellidos=" + apellidos + ", email="
+                + email + "]";
     }
 
 }
